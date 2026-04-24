@@ -1,0 +1,300 @@
+$primary-game-color: #222;
+$sub-game-color: #333;
+
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header, main {
+  width: 80vw;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  color: #56006b;
+}
+
+footer {
+  padding: 10px;
+  color: #eee;
+  background-color: #56006b;
+  text-align: center;
+  margin-top: auto;
+}
+
+/* input css*/
+
+
+input[type=text], select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+/* css för msg */
+.msg {
+  padding: 12px;
+  margin: 15px auto;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.msg.success {
+  background: #d4ffd4;
+  color: #0a7a0a;
+  border: 1px solid #0a7a0a;
+}
+
+.msg.error {
+  background: #ffd4d4;
+  color: #a30000;
+  border: 1px solid #a30000;
+}
+
+/* css for the slotgame page */
+
+#gamediv {
+  width: 650px;
+ padding: 20px;
+  background: $primary-game-color;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+ 
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+ 
+}
+
+#slotgamediv {
+  width: 93%;
+  height: 525px;
+  background: $primary-game-color;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+
+  grid-template-columns: repeat(6, 100px);
+  grid-template-rows: repeat(5, 100px);
+}
+
+
+.slotcell {
+  display: flex;
+  height: 100px;
+  width: 100px;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #000;
+  &:nth-child(6n+1){
+    border-left-width: 4px;
+  }
+  &:nth-child(6n){
+    border-right-width: 4px;
+  }
+  &.wins {
+    border-color: yellow;
+  }
+
+}
+  
+
+#infogamediv {
+  height: 80px;
+  width: 95%;
+  background: linear-gradient(180deg, $sub-game-color, $primary-game-color);
+  padding: 15px 20px;
+  border-radius: 10px;
+  color: white;
+  display: flex;
+  align-items: center;     
+  justify-content: space-between; 
+  border: 2px solid $sub-game-color;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+  font-size: 18px;
+   gap: 10px; 
+}
+
+
+#infogamediv select {
+  width: 120px;
+  height: 45px;
+  background: linear-gradient(180deg, $sub-game-color, $primary-game-color);
+  color: #fff;
+}
+#infogamediv select option {
+  background-color: $primary-game-color;
+  color: #fff;
+}
+#spinbtn{
+  width: 140px;
+  height: 80px;
+  background-color: yellow;
+  color: black;
+} 
+
+
+
+.reward-text {
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.9);
+  font-size: 28px;
+}
+
+
+
+
+/* Animations */
+
+.banditwinanimation {
+  animation: banditwin 0.4s ease-out forwards;
+  background-color: red;
+}
+
+.winanimation {
+  animation: win 0.4s ease-out forwards;
+  background-color: yellow;
+}
+
+
+@keyframes win {
+  0% {
+    transform: scale(0.2) rotate(-180deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.banditwinanimation {
+  animation: banditShake 0.8s ease-in-out forwards;
+}
+
+@keyframes banditShake {
+  0% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-10px) rotate(-10deg); }
+  40% { transform: translateX(10px) rotate(10deg); }
+  60% { transform: translateX(-6px) rotate(-6deg); }
+  80% { transform: translateX(6px) rotate(6deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+
+
+
+
+
+
+
+
+.reward-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    background: rgba(255, 215, 0, 0.9);
+    padding: 20px 30px;
+    border-radius: 12px;
+    font-size: 32px;
+    font-weight: bold;
+    color: black;
+    opacity: 0;
+    transition: 0.3s ease;
+    z-index: 99;
+    box-shadow: 0 0 20px gold;
+}
+
+.reward-popup.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+#curwinamount{
+  color: white;
+}
+#winbox{
+
+
+  display: flex;
+  width: 200px;
+  height: 100px;
+  background: linear-gradient(180deg, $sub-game-color, $primary-game-color);
+  border: 2px solid $sub-game-color;
+  border-radius: 10px;
+  font-size: larger;
+  justify-content: center;
+  align-items: center;
+}
+#winp{
+  color: white;
+}
+#atogame{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
